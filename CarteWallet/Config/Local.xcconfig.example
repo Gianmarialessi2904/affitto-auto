@@ -1,0 +1,4 @@
+// Copia questo file in Config/Local.xcconfig e inserisci i tuoi valori.
+BUNDLE_ID_PREFIX = com.tuonome
+DEVELOPMENT_TEAM = ABCDE12345
+PASS_TYPE_ID = pass.com.tuonome.carte

@@ -1,0 +1,16 @@
+[
+  {
+    "store": "Negozio con QR",
+    "holder": "Nome Cognome",
+    "number": "1234567",
+    "format": "qr",
+    "value": "0400000000001",
+    "color": "#1E7B34"
+  },
+  {
+    "store": "Negozio con codice a barre",
+    "format": "ean13",
+    "value": "4006381333931",
+    "color": "#00843D"
+  }
+]

@@ -1,0 +1,20 @@
+# Dati personali e segreti: mai su git
+Config/Local.xcconfig
+App/Resources/Certificates/*.cer
+App/Resources/Certificates/*.pem
+App/Resources/Certificates/*.p12
+cert/
+*.p12
+*.pfx
+*.key
+*.pem
+*.pkpass
+tools/cards.json
+
+# Xcode / SwiftPM
+build/
+DerivedData/
+.build/
+.swiftpm/
+*.xcuserstate
+xcuserdata/

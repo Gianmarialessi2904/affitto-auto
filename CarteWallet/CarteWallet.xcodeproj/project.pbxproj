@@ -1,0 +1,474 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		07220F57D84C56AD26A8AB26 /* BarcodeScannerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 223E5E2B69613898C0F15F78 /* BarcodeScannerService.swift */; };
+		088D3C65FCFA3EDDDC39F3CF /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BD053970D843CA0B6359F9E /* Card.swift */; };
+		13D1819BB34755E36C30F653 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A86FD5FEC147B40EC40A14D7 /* Assets.xcassets */; };
+		1E8ED4ED41AB3DFC8620F8CA /* WalletService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C39E44ADB63761A2CB68B414 /* WalletService.swift */; };
+		212CE17D35A83BB7ACB4098A /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CB19CBE6392FB4C97D33CBB /* Components.swift */; };
+		23CE827DD3B70607AD03ECD1 /* PassImageRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F032D41B699FCD5C64601D66 /* PassImageRenderer.swift */; };
+		2EBF1AE4359722981D4FE659 /* CertificateStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AAC86BD05F81C913C6BBE72 /* CertificateStore.swift */; };
+		3FEC2329F89549CB2E16969A /* PassKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 98C426C20D639B0CF2327954 /* PassKit.framework */; };
+		415F3D770DF5A6EA45F7BF11 /* CardDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B0269D014390E07A83B6F42 /* CardDetailView.swift */; };
+		634A9A3D70A800C1063F05CB /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F0FBC312000C7A1D5E92A4D /* ShareViewController.swift */; };
+		692469E7A938FECBEB802C6E /* SharedInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37205B64D11FD88B2A6F396C /* SharedInbox.swift */; };
+		6D3F19D403A1CCFDB400D9C0 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77847AC3CAB2E7E08D752F15 /* SettingsView.swift */; };
+		6DCE99EEAF60641AA161915C /* CodeImageRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AF670FB91D72B1452BA63F4 /* CodeImageRenderer.swift */; };
+		76E98FA3FE743C2E721CA990 /* Certificates in Resources */ = {isa = PBXBuildFile; fileRef = 1CD5D48393586F902E8DA625 /* Certificates */; };
+		99140EE2C2DE3AE73A84ECA4 /* CardListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42F2A083E4FB50DBE1E499A5 /* CardListView.swift */; };
+		99D4457F9D7D5E63DE809CB7 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F3F3F619D1F7F9207B01845 /* AppConfig.swift */; };
+		D02F02416CA925F587A25932 /* CarteWalletShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 89E4B374DF731E63CB4C7D8A /* CarteWalletShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D720A93C5278A3B62BCCE4A7 /* SharedInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37205B64D11FD88B2A6F396C /* SharedInbox.swift */; };
+		E3D906EAF17021F8AAEE92BF /* WalletCore in Frameworks */ = {isa = PBXBuildFile; productRef = 6E98B7B1B221EA95D911D711 /* WalletCore */; };
+		F332F3AD929AA28ADD128C44 /* CarteWalletApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8E28629F53C35966B9C051B /* CarteWalletApp.swift */; };
+		FA6656F6414BD8ACE7407741 /* ImportFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D2D18380A89778B83A81ADE /* ImportFlowView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		9138397361942AA7167E4A23 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5DB1DBD28C52C86DA8EF5D0C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 657CF409E843F3ED615766D0;
+			remoteInfo = CarteWalletShare;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		85EEED668717BE3FFBB5D987 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				D02F02416CA925F587A25932 /* CarteWalletShare.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		1BD053970D843CA0B6359F9E /* Card.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Card.swift; sourceTree = "<group>"; };
+		1CD5D48393586F902E8DA625 /* Certificates */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Certificates; path = App/Resources/Certificates; sourceTree = SOURCE_ROOT; };
+		223E5E2B69613898C0F15F78 /* BarcodeScannerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeScannerService.swift; sourceTree = "<group>"; };
+		2B0269D014390E07A83B6F42 /* CardDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardDetailView.swift; sourceTree = "<group>"; };
+		37205B64D11FD88B2A6F396C /* SharedInbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedInbox.swift; sourceTree = "<group>"; };
+		42F2A083E4FB50DBE1E499A5 /* CardListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardListView.swift; sourceTree = "<group>"; };
+		4E83041625FAB96C03CF89FF /* Core */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Core; path = Core; sourceTree = SOURCE_ROOT; };
+		502AA8E06013CC3DF5180FC6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5A91AACCCBE1D6211AEB6559 /* CarteWallet.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CarteWallet.entitlements; sourceTree = "<group>"; };
+		5AAC86BD05F81C913C6BBE72 /* CertificateStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CertificateStore.swift; sourceTree = "<group>"; };
+		77847AC3CAB2E7E08D752F15 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		7CB19CBE6392FB4C97D33CBB /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		7F0FBC312000C7A1D5E92A4D /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		7F3F3F619D1F7F9207B01845 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		89E4B374DF731E63CB4C7D8A /* CarteWalletShare.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = CarteWalletShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		8AF670FB91D72B1452BA63F4 /* CodeImageRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeImageRenderer.swift; sourceTree = "<group>"; };
+		98C426C20D639B0CF2327954 /* PassKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = PassKit.framework; path = System/Library/Frameworks/PassKit.framework; sourceTree = SDKROOT; };
+		9D2D18380A89778B83A81ADE /* ImportFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportFlowView.swift; sourceTree = "<group>"; };
+		A86FD5FEC147B40EC40A14D7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A8E28629F53C35966B9C051B /* CarteWalletApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarteWalletApp.swift; sourceTree = "<group>"; };
+		C39E44ADB63761A2CB68B414 /* WalletService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletService.swift; sourceTree = "<group>"; };
+		DB8367BD222F8648A853B7EC /* CarteWallet.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CarteWallet.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DDEA59702881D4AAF199F850 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		DED3FEFA0C8530E369E362B3 /* CarteWalletShare.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CarteWalletShare.entitlements; sourceTree = "<group>"; };
+		F032D41B699FCD5C64601D66 /* PassImageRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassImageRenderer.swift; sourceTree = "<group>"; };
+		F8984EABDD29D142827ECDA7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7F020068C33741D18470B6B1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E3D906EAF17021F8AAEE92BF /* WalletCore in Frameworks */,
+				3FEC2329F89549CB2E16969A /* PassKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2D21294B1715A7C9826C962E /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				7F3F3F619D1F7F9207B01845 /* AppConfig.swift */,
+				1BD053970D843CA0B6359F9E /* Card.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		3DB8ECB0D81598E72A84255B /* App */ = {
+			isa = PBXGroup;
+			children = (
+				2D21294B1715A7C9826C962E /* Model */,
+				780E88BF3580D068B606A701 /* Resources */,
+				6C1948039EBAFFA7BCE30062 /* Services */,
+				EA21AC4DC2DCD40AAE566C00 /* Views */,
+				5A91AACCCBE1D6211AEB6559 /* CarteWallet.entitlements */,
+				A8E28629F53C35966B9C051B /* CarteWalletApp.swift */,
+				F8984EABDD29D142827ECDA7 /* Info.plist */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		42C2212F0A6E1F75556C7162 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				DDEA59702881D4AAF199F850 /* Base.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		620028436E31B1134F2F18E5 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				4E83041625FAB96C03CF89FF /* Core */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		6682B2E749E672F301DA9034 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				98C426C20D639B0CF2327954 /* PassKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		6C1948039EBAFFA7BCE30062 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				223E5E2B69613898C0F15F78 /* BarcodeScannerService.swift */,
+				5AAC86BD05F81C913C6BBE72 /* CertificateStore.swift */,
+				8AF670FB91D72B1452BA63F4 /* CodeImageRenderer.swift */,
+				F032D41B699FCD5C64601D66 /* PassImageRenderer.swift */,
+				C39E44ADB63761A2CB68B414 /* WalletService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		76A36BC8CEA4CF7B7E7EBBA0 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				37205B64D11FD88B2A6F396C /* SharedInbox.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		780E88BF3580D068B606A701 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A86FD5FEC147B40EC40A14D7 /* Assets.xcassets */,
+				1CD5D48393586F902E8DA625 /* Certificates */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		93A9CD93D53EB910F57B9915 /* ShareExtension */ = {
+			isa = PBXGroup;
+			children = (
+				DED3FEFA0C8530E369E362B3 /* CarteWalletShare.entitlements */,
+				502AA8E06013CC3DF5180FC6 /* Info.plist */,
+				7F0FBC312000C7A1D5E92A4D /* ShareViewController.swift */,
+			);
+			path = ShareExtension;
+			sourceTree = "<group>";
+		};
+		B743DA15126A817B292A86C0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DB8367BD222F8648A853B7EC /* CarteWallet.app */,
+				89E4B374DF731E63CB4C7D8A /* CarteWalletShare.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D4DE4F500E89DD820D6C4D91 = {
+			isa = PBXGroup;
+			children = (
+				3DB8ECB0D81598E72A84255B /* App */,
+				42C2212F0A6E1F75556C7162 /* Config */,
+				620028436E31B1134F2F18E5 /* Packages */,
+				76A36BC8CEA4CF7B7E7EBBA0 /* Shared */,
+				93A9CD93D53EB910F57B9915 /* ShareExtension */,
+				6682B2E749E672F301DA9034 /* Frameworks */,
+				B743DA15126A817B292A86C0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EA21AC4DC2DCD40AAE566C00 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				2B0269D014390E07A83B6F42 /* CardDetailView.swift */,
+				42F2A083E4FB50DBE1E499A5 /* CardListView.swift */,
+				7CB19CBE6392FB4C97D33CBB /* Components.swift */,
+				9D2D18380A89778B83A81ADE /* ImportFlowView.swift */,
+				77847AC3CAB2E7E08D752F15 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		657CF409E843F3ED615766D0 /* CarteWalletShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AE8AB96171F12DE55348B60E /* Build configuration list for PBXNativeTarget "CarteWalletShare" */;
+			buildPhases = (
+				65EAA850142C622576608C3D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CarteWalletShare;
+			productName = CarteWalletShare;
+			productReference = 89E4B374DF731E63CB4C7D8A /* CarteWalletShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		F7A0123F7BF894ACD8293FF2 /* CarteWallet */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E27E34694E360CFD4918D7CF /* Build configuration list for PBXNativeTarget "CarteWallet" */;
+			buildPhases = (
+				F40184E85A0BEF99BA7BEBC9 /* Sources */,
+				BE04626FF37561D4E893706A /* Resources */,
+				7F020068C33741D18470B6B1 /* Frameworks */,
+				85EEED668717BE3FFBB5D987 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D739EA04612CD0147F5733E7 /* PBXTargetDependency */,
+			);
+			name = CarteWallet;
+			packageProductDependencies = (
+				6E98B7B1B221EA95D911D711 /* WalletCore */,
+			);
+			productName = CarteWallet;
+			productReference = DB8367BD222F8648A853B7EC /* CarteWallet.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5DB1DBD28C52C86DA8EF5D0C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					657CF409E843F3ED615766D0 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					F7A0123F7BF894ACD8293FF2 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 5545A36B4A1EEDA58B853D84 /* Build configuration list for PBXProject "CarteWallet" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = it;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				it,
+			);
+			mainGroup = D4DE4F500E89DD820D6C4D91;
+			packageReferences = (
+				935D6EAADE087F9ABBE44AA1 /* XCLocalSwiftPackageReference "Core" */,
+			);
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F7A0123F7BF894ACD8293FF2 /* CarteWallet */,
+				657CF409E843F3ED615766D0 /* CarteWalletShare */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BE04626FF37561D4E893706A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				13D1819BB34755E36C30F653 /* Assets.xcassets in Resources */,
+				76E98FA3FE743C2E721CA990 /* Certificates in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		65EAA850142C622576608C3D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				634A9A3D70A800C1063F05CB /* ShareViewController.swift in Sources */,
+				D720A93C5278A3B62BCCE4A7 /* SharedInbox.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F40184E85A0BEF99BA7BEBC9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				99D4457F9D7D5E63DE809CB7 /* AppConfig.swift in Sources */,
+				07220F57D84C56AD26A8AB26 /* BarcodeScannerService.swift in Sources */,
+				088D3C65FCFA3EDDDC39F3CF /* Card.swift in Sources */,
+				415F3D770DF5A6EA45F7BF11 /* CardDetailView.swift in Sources */,
+				99140EE2C2DE3AE73A84ECA4 /* CardListView.swift in Sources */,
+				F332F3AD929AA28ADD128C44 /* CarteWalletApp.swift in Sources */,
+				2EBF1AE4359722981D4FE659 /* CertificateStore.swift in Sources */,
+				6DCE99EEAF60641AA161915C /* CodeImageRenderer.swift in Sources */,
+				212CE17D35A83BB7ACB4098A /* Components.swift in Sources */,
+				FA6656F6414BD8ACE7407741 /* ImportFlowView.swift in Sources */,
+				23CE827DD3B70607AD03ECD1 /* PassImageRenderer.swift in Sources */,
+				6D3F19D403A1CCFDB400D9C0 /* SettingsView.swift in Sources */,
+				692469E7A938FECBEB802C6E /* SharedInbox.swift in Sources */,
+				1E8ED4ED41AB3DFC8620F8CA /* WalletService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D739EA04612CD0147F5733E7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 657CF409E843F3ED615766D0 /* CarteWalletShare */;
+			targetProxy = 9138397361942AA7167E4A23 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		3673D037AB02FE21AAC460EE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/CarteWallet.entitlements;
+				INFOPLIST_FILE = App/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).cartewallet";
+				PRODUCT_NAME = CarteWallet;
+			};
+			name = Debug;
+		};
+		77D704FE7BC03FA5F9AA0566 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ShareExtension/CarteWalletShare.entitlements;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).cartewallet.share";
+				PRODUCT_NAME = CarteWalletShare;
+			};
+			name = Release;
+		};
+		7B15BEB8820DE78FED64BDBE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/CarteWallet.entitlements;
+				INFOPLIST_FILE = App/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).cartewallet";
+				PRODUCT_NAME = CarteWallet;
+			};
+			name = Release;
+		};
+		9816379DA165C3C6CE2CC456 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = DDEA59702881D4AAF199F850 /* Base.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		BA9AD7FE15D86E53E1441BE6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = DDEA59702881D4AAF199F850 /* Base.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		CFDD98494E29A57C815C230E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ShareExtension/CarteWalletShare.entitlements;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).cartewallet.share";
+				PRODUCT_NAME = CarteWalletShare;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5545A36B4A1EEDA58B853D84 /* Build configuration list for PBXProject "CarteWallet" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BA9AD7FE15D86E53E1441BE6 /* Debug */,
+				9816379DA165C3C6CE2CC456 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AE8AB96171F12DE55348B60E /* Build configuration list for PBXNativeTarget "CarteWalletShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CFDD98494E29A57C815C230E /* Debug */,
+				77D704FE7BC03FA5F9AA0566 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E27E34694E360CFD4918D7CF /* Build configuration list for PBXNativeTarget "CarteWallet" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3673D037AB02FE21AAC460EE /* Debug */,
+				7B15BEB8820DE78FED64BDBE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		935D6EAADE087F9ABBE44AA1 /* XCLocalSwiftPackageReference "Core" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Core;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6E98B7B1B221EA95D911D711 /* WalletCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WalletCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 5DB1DBD28C52C86DA8EF5D0C /* Project object */;
+}

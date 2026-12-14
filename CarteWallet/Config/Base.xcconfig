@@ -1,0 +1,13 @@
+// Configurazione condivisa. NON modificare qui i tuoi dati personali:
+// copia Config/Local.xcconfig.example in Config/Local.xcconfig (ignorato da git).
+
+// Prefisso dei bundle identifier (es. com.tuonome)
+BUNDLE_ID_PREFIX = com.example
+// Team ID Apple Developer (10 caratteri, da developer.apple.com › Membership)
+DEVELOPMENT_TEAM =
+// Pass Type ID registrato su developer.apple.com (es. pass.com.tuonome.carte)
+PASS_TYPE_ID = pass.com.example.carte
+// App Group condiviso tra app e Share Extension
+APP_GROUP_ID = group.$(BUNDLE_ID_PREFIX).cartewallet
+
+#include? "Local.xcconfig"
