@@ -8,6 +8,9 @@ App iOS personale (SwiftUI, iOS 17+) che:
 4. genera e **firma sul telefono** un pass Apple Wallet (`.pkpass`) con il tuo certificato Pass Type ID;
 5. in alternativa mostra la carta a tutto schermo per la cassa, con luminosità al massimo.
 
+Il certificato di firma viene incluso nell'app in fase di build: sul telefono il flusso è
+sempre lo stesso, *screenshot › firma › Wallet*.
+
 Funziona **completamente offline**: niente server, niente account, nessuna dipendenza esterna.
 
 ```
@@ -20,95 +23,93 @@ CarteWallet/
 ├── Shared/                 codice comune app + estensione (cartella App Group)
 ├── Core/                   pacchetto Swift WalletCore: DER, firma PKCS#7, ZIP,
 │                           pass.json, encoder EAN/Code39/ITF, backup (+ test)
-└── tools/make_pass.py      genera e firma .pkpass da riga di comando (Mac)
+└── tools/
+    ├── setup_certificates.py   prepara il certificato da includere nell'app (una volta)
+    └── make_pass.py            genera e firma .pkpass da riga di comando (Mac)
 ```
 
 ---
 
-## 1. Setup Apple Developer (una tantum)
+## Come funziona (uso quotidiano)
 
-1. **Pass Type ID**: <https://developer.apple.com/account/resources/identifiers/list/passTypeId>
-   → `+` → *Pass Type IDs* → es. `pass.com.tuonome.carte`.
-2. **Certificato**: apri il Pass Type ID → *Create Certificate* → carica una CSR.
-   - Se hai già una CSR con la sua chiave (es. `cert/CertificateSigningRequest.certSigningRequest`
-     + `cert/passkey.pem`), usa quella.
-   - Altrimenti: Accesso Portachiavi › Assistente Certificato › *Richiedi un certificato da
-     un'autorità di certificazione* › salva su disco.
+Apri l'app › **Scegli screenshot** (o **Fotocamera**) › l'app legge il codice, salva la
+carta, **firma il pass** e mostra subito *Aggiungi ad Apple Wallet*. Sempre uguale, senza
+domande. Funziona anche da un'altra app: *Condividi* › **Carte** (la carta viene creata alla
+prossima apertura). Solo se nell'immagine non c'è un codice leggibile l'app ti chiede di
+inserirlo a mano.
+
+Il certificato è **già dentro l'app**: sul telefono non devi importare niente.
+
+---
+
+## 1. Il certificato: lo crei tu, una volta sola
+
+Il certificato che firma i pass è personale: si crea con **il tuo** account Apple Developer
+(nessun altro può farlo al posto tuo) e la sua chiave privata non va mai condivisa o messa su
+GitHub.
+
+1. Vai su <https://developer.apple.com/account/resources/identifiers/list/passTypeId>
+   › `+` › **Pass Type IDs** › identificativo es. `pass.com.tuonome.carte` › *Register*.
+2. Apri il Pass Type ID appena creato › **Create Certificate** › carica la CSR:
+   - se hai già `CertificateSigningRequest.certSigningRequest` con la chiave `passkey.pem`, usa quella;
+   - altrimenti sul Mac: *Accesso Portachiavi* › menu *Accesso Portachiavi* › *Assistente
+     Certificato* › *Richiedi un certificato da un'autorità di certificazione…* › *Salvata su disco*.
 3. Scarica il certificato (`pass.cer`).
-4. Scarica l'intermedio **Apple WWDR G4** (`AppleWWDRCAG4.cer`) da
-   <https://www.apple.com/certificateauthority/>.
-5. Se la chiave è nel Portachiavi del Mac: doppio clic su `pass.cer`, poi nel Portachiavi
-   tasto destro sul certificato › *Esporta* › `.p12` con una password.
+4. Metti in una cartella `CarteWallet/cert/` (è esclusa da git):
+   - `pass.cer` **+** `passkey.pem` (se la CSR l'hai fatta con la chiave in un file), **oppure**
+   - un `.p12`: doppio clic su `pass.cer`, poi nel Portachiavi tasto destro sul certificato
+     › *Esporta* › formato `.p12` con una password.
 
-Ti serve alla fine **una** di queste combinazioni:
-
-| Opzione | File |
-|---|---|
-| A | `pass.p12` (+ password) + `AppleWWDRCAG4.cer` |
-| B | `pass.cer` + `passkey.pem` (chiave della CSR) + `AppleWWDRCAG4.cer` |
-
-> ⚠️ La chiave privata (`.pem`/`.p12`) non va mai pubblicata né messa su git: il `.gitignore`
-> della cartella esclude già questi file.
-
-## 2. Prova subito i pass dal Mac (senza l'app)
+## 2. Includi il certificato nell'app (una volta, sul Mac)
 
 ```bash
 cd CarteWallet
-python3 tools/make_pass.py --cert cert/pass.cer --key cert/passkey.pem \
-    --wwdr cert/AppleWWDRCAG4.cer \
-    --store "Despar" --number "1234567" --holder "Nome" \
-    --format qr --value "CONTENUTO_DEL_QR" --color "#1E7B34" --out despar.pkpass
+python3 tools/setup_certificates.py          # legge la cartella cert/
 ```
 
-Oppure copia `tools/cards.example.json` in `tools/cards.json` (ignorato da git), metti i dati
-delle tue carte e usa `--cards tools/cards.json --out-dir pass/`. Invia i `.pkpass` all'iPhone
-con AirDrop: se si aprono in Wallet, certificati e Pass Type ID sono a posto.
+Lo script controlla che chiave e certificato corrispondano e che non sia scaduto, scarica da
+apple.com l'intermedio Apple WWDR giusto, copia tutto in `App/Resources/Certificates/` e
+scrive `Config/Local.xcconfig` (Pass Type ID, Team ID e prefisso dei bundle ID).
+Nessun file del certificato finisce su git.
 
-## 3. Compila e installa l'app sull'iPhone
+## 3. Installa l'app sull'iPhone
 
 Requisiti: Mac con Xcode 16 o successivo, iPhone con iOS 17+, account Apple Developer.
 
-1. Crea la configurazione locale:
-   ```bash
-   cp Config/Local.xcconfig.example Config/Local.xcconfig
-   ```
-   e inserisci `BUNDLE_ID_PREFIX` (es. `com.tuonome`), `DEVELOPMENT_TEAM` (Team ID, da
-   developer.apple.com › Membership) e `PASS_TYPE_ID`.
-2. Apri `CarteWallet.xcodeproj`. Con la firma automatica Xcode registra da solo bundle ID,
-   App Group (`group.<prefisso>.cartewallet`) e capability Wallet. Se in *Signing &
-   Capabilities* compare un errore sull'App Group, premi *Try Again* o aggiungilo dal `+`
-   con lo stesso nome (per entrambi i target, app ed estensione).
-3. Collega l'iPhone, selezionalo come destinazione e premi ▶︎ (*Run*).
-   Al primo avvio su iPhone: Impostazioni › Generali › VPN e gestione dispositivi ›
-   autorizza il tuo profilo sviluppatore (e attiva la *Modalità sviluppatore* se richiesta).
-4. Nell'app: ⚙︎ Impostazioni › **Importa file certificato…** e seleziona insieme i file
-   dell'opzione A o B (dall'app File / iCloud Drive / AirDrop). Per il `.p12` viene chiesta la
-   password. L'app riconosce da sola certificato, chiave e WWDR e mostra
-   "Pronto per firmare i pass".
+1. Apri `CarteWallet.xcodeproj`, in *Settings › Accounts* di Xcode accedi con il tuo Apple ID
+   sviluppatore.
+2. Collega l'iPhone con il cavo, selezionalo in alto come destinazione e premi ▶︎ (*Run*).
+   Con la firma automatica Xcode registra da solo bundle ID, App Group e capability Wallet.
+   Se in *Signing & Capabilities* compare un errore sull'App Group, premi *Try Again*.
+3. Sul telefono, la prima volta: *Impostazioni › Privacy e sicurezza › Modalità sviluppatore*
+   (attivala e riavvia) e *Impostazioni › Generali › VPN e gestione dispositivi* › autorizza il
+   tuo profilo.
 
-   *Alternativa per uso personale*: copia `AppleWWDRCAG4.cer`, `pass.cer` e `pass.key.pem` in
-   `App/Resources/Certificates/` prima di compilare; al primo avvio vengono importati nel
-   Portachiavi in automatico.
+Da qui in poi l'app resta sul telefono e funziona **senza Mac e senza internet**.
 
-> Con un account sviluppatore a pagamento l'app installata da Xcode dura 1 anno; poi basta
-> ricompilarla. Per installarla senza cavo puoi usare TestFlight (Product › Archive).
+### Quanto resta installata
 
-Se hai modificato `project.yml`, rigenera il progetto con `brew install xcodegen && xcodegen`.
+- L'app installata da Xcode con un account sviluppatore a pagamento funziona per **1 anno**
+  (scadenza del profilo di sviluppo di Apple). Per rinnovarla: collega l'iPhone e premi di nuovo
+  ▶︎. Carte e dati restano: è un aggiornamento, non una reinstallazione.
+- Anche il certificato Pass Type ID scade (la data la mostra lo script e Impostazioni
+  nell'app): quando succede, ne crei uno nuovo e rilanci `setup_certificates.py`.
+- I pass già aggiunti ad Apple Wallet restano in Wallet anche se l'app scade.
+- Alternativa senza cavo: *Product › Archive* e TestFlight (ogni build dura 90 giorni).
 
-## 4. Uso
+## 4. Altre funzioni
 
-- **Aggiungi carta**: `+` › *Da screenshot* (o, da un'altra app, *Condividi* › **Carte**:
-  l'immagine viene importata alla prossima apertura dell'app). L'app trova il codice; se ce
-  ne sono più di uno scegli quello giusto; se non ne trova puoi inserirlo a mano.
-  Nome negozio, numero e colore vengono suggeriti dal testo (OCR): conferma sempre prima di salvare.
-- **In cassa**: tocca la carta › *Mostra in cassa*: fondo bianco, codice grande, luminosità
-  al massimo (ripristinata all'uscita).
-- **Apple Wallet**: *Aggiungi ad Apple Wallet*. Se modifichi nome o colore, lo stesso pulsante
-  aggiorna il pass già presente (stesso serial number).
-- **Gestione**: modifica, elimina (swipe), riordina (Modifica), cerca.
+- **Mostra in cassa**: fondo bianco, codice grande, luminosità al massimo (ripristinata all'uscita).
+- **Modifica** nome, colore, numero; se il pass è già in Wallet, *Aggiungi ad Apple Wallet* lo aggiorna.
 - **Aggiorna da nuovo screenshot**: per i negozi che cambiano il codice.
+- **Inserimento manuale** (menu `…` in home), riordino, ricerca, eliminazione.
 - **Backup**: Impostazioni › Esporta libreria (JSON) / Importa backup.
-- **Esporta .pkpass**: dal menu `…` della carta, per salvarlo o inviarlo.
+- **Esporta .pkpass** dal menu `…` della carta.
+- **Prova dei pass dal Mac** senza l'app:
+  `python3 tools/make_pass.py --cert cert/pass.cer --key cert/passkey.pem --wwdr App/Resources/Certificates/AppleWWDRCAG4.cer --store "Negozio" --format qr --value "CONTENUTO" --out prova.pkpass`
+  e invia il file all'iPhone con AirDrop.
+- Il certificato si può anche importare dal telefono (Impostazioni › Importa file certificato),
+  utile se non vuoi includerlo nell'app. Se è incluso, ha la precedenza.
 
 ### Formati dei codici
 
@@ -127,9 +128,8 @@ usa la schermata cassa dell'app, che mostra il formato originale.
 
 | Messaggio | Soluzione |
 |---|---|
-| "Manca il certificato intermedio Apple WWDR (… G4)" | importa `AppleWWDRCAG4.cer` (quello indicato nel messaggio) |
-| "Formato .p12 non leggibile da iOS" | riesporta con `openssl pkcs12 -export -legacy -in pass.pem -inkey passkey.pem -out pass.p12` |
-| "La chiave privata non corrisponde al certificato" | il `.cer` è stato creato con un'altra CSR: usa la chiave giusta o crea un nuovo certificato |
+| "Manca il certificato intermedio Apple WWDR (… G4)" | rilancia `setup_certificates.py` (scarica quello giusto) |
+| "Nessuna chiave privata corrisponde al certificato" | il `.cer` è stato creato con un'altra CSR: usa la chiave giusta, esporta un `.p12` dal Portachiavi o crea un nuovo certificato |
 | "iOS ha rifiutato il pass" | Pass Type ID/Team ID diversi dal certificato, o certificato scaduto/revocato |
 | Il pass si apre ma il codice non viene letto | controlla nel retro del pass il contenuto esatto; per EAN prova la schermata cassa |
 
@@ -147,6 +147,7 @@ con `openssl cms -verify`.
 
 ## Privacy
 
-Carte, screenshot, certificato e chiave restano sul dispositivo (SwiftData + Portachiavi,
-`ThisDeviceOnly`). L'app non usa la rete. I backup JSON contengono i numeri delle carte:
+Carte e screenshot restano sul dispositivo (SwiftData). Il certificato con la sua chiave è
+dentro l'app che compili tu: è pensata per il tuo telefono, non condividere con altri il
+file dell'app né la cartella `cert/`. L'app non usa la rete. I backup JSON contengono i numeri delle carte:
 conservali in un posto sicuro.

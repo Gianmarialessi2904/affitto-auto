@@ -3,11 +3,6 @@ import SwiftUI
 
 @main
 struct CarteWalletApp: App {
-    init() {
-        // Importa eventuali certificati inclusi nell'app in fase di build (uso personale).
-        CertificateStore.bootstrapFromBundle()
-    }
-
     var body: some Scene {
         WindowGroup {
             CardListView()

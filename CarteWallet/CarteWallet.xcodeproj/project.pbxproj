@@ -23,10 +23,12 @@
 		76E98FA3FE743C2E721CA990 /* Certificates in Resources */ = {isa = PBXBuildFile; fileRef = 1CD5D48393586F902E8DA625 /* Certificates */; };
 		99140EE2C2DE3AE73A84ECA4 /* CardListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42F2A083E4FB50DBE1E499A5 /* CardListView.swift */; };
 		99D4457F9D7D5E63DE809CB7 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F3F3F619D1F7F9207B01845 /* AppConfig.swift */; };
+		CF5C34C9598FEC37600356BC /* QuickAddView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC59425DB7196D3F8081A662 /* QuickAddView.swift */; };
 		D02F02416CA925F587A25932 /* CarteWalletShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 89E4B374DF731E63CB4C7D8A /* CarteWalletShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		D720A93C5278A3B62BCCE4A7 /* SharedInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37205B64D11FD88B2A6F396C /* SharedInbox.swift */; };
 		E3D906EAF17021F8AAEE92BF /* WalletCore in Frameworks */ = {isa = PBXBuildFile; productRef = 6E98B7B1B221EA95D911D711 /* WalletCore */; };
 		F332F3AD929AA28ADD128C44 /* CarteWalletApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8E28629F53C35966B9C051B /* CarteWalletApp.swift */; };
+		F943BE3DB0341724DDB90927 /* CameraScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67296C7D38581DECD068933D /* CameraScannerView.swift */; };
 		FA6656F6414BD8ACE7407741 /* ImportFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D2D18380A89778B83A81ADE /* ImportFlowView.swift */; };
 /* End PBXBuildFile section */
 
@@ -65,6 +67,7 @@
 		502AA8E06013CC3DF5180FC6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		5A91AACCCBE1D6211AEB6559 /* CarteWallet.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CarteWallet.entitlements; sourceTree = "<group>"; };
 		5AAC86BD05F81C913C6BBE72 /* CertificateStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CertificateStore.swift; sourceTree = "<group>"; };
+		67296C7D38581DECD068933D /* CameraScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraScannerView.swift; sourceTree = "<group>"; };
 		77847AC3CAB2E7E08D752F15 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		7CB19CBE6392FB4C97D33CBB /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		7F0FBC312000C7A1D5E92A4D /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
@@ -81,6 +84,7 @@
 		DED3FEFA0C8530E369E362B3 /* CarteWalletShare.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CarteWalletShare.entitlements; sourceTree = "<group>"; };
 		F032D41B699FCD5C64601D66 /* PassImageRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassImageRenderer.swift; sourceTree = "<group>"; };
 		F8984EABDD29D142827ECDA7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		FC59425DB7196D3F8081A662 /* QuickAddView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickAddView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -207,10 +211,12 @@
 		EA21AC4DC2DCD40AAE566C00 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				67296C7D38581DECD068933D /* CameraScannerView.swift */,
 				2B0269D014390E07A83B6F42 /* CardDetailView.swift */,
 				42F2A083E4FB50DBE1E499A5 /* CardListView.swift */,
 				7CB19CBE6392FB4C97D33CBB /* Components.swift */,
 				9D2D18380A89778B83A81ADE /* ImportFlowView.swift */,
+				FC59425DB7196D3F8081A662 /* QuickAddView.swift */,
 				77847AC3CAB2E7E08D752F15 /* SettingsView.swift */,
 			);
 			path = Views;
@@ -324,6 +330,7 @@
 			files = (
 				99D4457F9D7D5E63DE809CB7 /* AppConfig.swift in Sources */,
 				07220F57D84C56AD26A8AB26 /* BarcodeScannerService.swift in Sources */,
+				F943BE3DB0341724DDB90927 /* CameraScannerView.swift in Sources */,
 				088D3C65FCFA3EDDDC39F3CF /* Card.swift in Sources */,
 				415F3D770DF5A6EA45F7BF11 /* CardDetailView.swift in Sources */,
 				99140EE2C2DE3AE73A84ECA4 /* CardListView.swift in Sources */,
@@ -333,6 +340,7 @@
 				212CE17D35A83BB7ACB4098A /* Components.swift in Sources */,
 				FA6656F6414BD8ACE7407741 /* ImportFlowView.swift in Sources */,
 				23CE827DD3B70607AD03ECD1 /* PassImageRenderer.swift in Sources */,
+				CF5C34C9598FEC37600356BC /* QuickAddView.swift in Sources */,
 				6D3F19D403A1CCFDB400D9C0 /* SettingsView.swift in Sources */,
 				692469E7A938FECBEB802C6E /* SharedInbox.swift in Sources */,
 				1E8ED4ED41AB3DFC8620F8CA /* WalletService.swift in Sources */,

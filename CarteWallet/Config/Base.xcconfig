@@ -7,6 +7,8 @@ BUNDLE_ID_PREFIX = com.example
 DEVELOPMENT_TEAM =
 // Pass Type ID registrato su developer.apple.com (es. pass.com.tuonome.carte)
 PASS_TYPE_ID = pass.com.example.carte
+// Solo se metti un .p12 in App/Resources/Certificates (lo script usa .cer + .pem)
+PASS_P12_PASSWORD =
 // App Group condiviso tra app e Share Extension
 APP_GROUP_ID = group.$(BUNDLE_ID_PREFIX).cartewallet
 

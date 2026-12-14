@@ -54,7 +54,9 @@ targets:
         UIApplicationSupportsIndirectInputEvents: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: La fotocamera serve per inquadrare il QR o il codice a barre di una carta.
         CWAppGroup: $(APP_GROUP_ID)
+        CWP12Password: $(PASS_P12_PASSWORD)
         CWPassTypeID: $(PASS_TYPE_ID)
         CWTeamID: $(DEVELOPMENT_TEAM)
     entitlements:

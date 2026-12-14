@@ -164,26 +164,45 @@ enum CertificateStore {
         return key
     }
 
-    /// Al primo avvio importa eventuali file inclusi nell'app in fase di build
-    /// (App/Resources/Certificates: pass.cer, pass.key.pem, AppleWWDRCA*.cer).
-    static func bootstrapFromBundle() {
-        guard read(.p12) == nil, read(.certificate) == nil else { return }
-        for name in ["pass.cer", "pass.pem", "pass.key.pem", "passkey.pem"] {
-            if let url = Bundle.main.url(forResource: name, withExtension: nil, subdirectory: "Certificates")
-                ?? Bundle.main.url(forResource: name, withExtension: nil),
-               let data = try? Data(contentsOf: url) {
-                _ = try? importCertificateOrKey(data)
-            }
-        }
+    // MARK: Certificati inclusi nell'app
+
+    /// File presenti in App/Resources/Certificates al momento della build
+    /// (preparati una volta sul Mac con tools/setup_certificates.py).
+    private static func bundledFiles() -> [URL] {
+        guard let dir = Bundle.main.url(forResource: "Certificates", withExtension: nil),
+              let files = try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil)
+        else { return [] }
+        return files.filter { !$0.lastPathComponent.hasPrefix(".") && $0.pathExtension.lowercased() != "md" }
     }
 
-    private static func bundledWWDR() -> [X509Certificate] {
-        let urls = ["cer", "pem"].flatMap { ext in
-            (Bundle.main.urls(forResourcesWithExtension: ext, subdirectory: "Certificates") ?? [])
-                + (Bundle.main.urls(forResourcesWithExtension: ext, subdirectory: nil) ?? [])
+    private struct Bundled {
+        var signer: X509Certificate?
+        var keyPKCS1: Data?
+        var p12: Data?
+        var others: [X509Certificate] = []
+        var isEmpty: Bool { signer == nil && keyPKCS1 == nil && p12 == nil }
+    }
+
+    private static func scanBundle() -> Bundled {
+        var b = Bundled()
+        for url in bundledFiles() {
+            guard let data = try? Data(contentsOf: url) else { continue }
+            let ext = url.pathExtension.lowercased()
+            if ext == "p12" || ext == "pfx" { b.p12 = data; continue }
+            // Un .pem può contenere sia il certificato sia la chiave: provo entrambi.
+            if let cert = try? X509Certificate(der: data) {
+                if cert.passTypeIdentifier != nil { b.signer = cert } else { b.others.append(cert) }
+            }
+            if let key = try? RSAPrivateKeyLoader.pkcs1DER(from: data) { b.keyPKCS1 = key }
         }
-        return urls.filter { $0.lastPathComponent.lowercased().contains("wwdr") }
-            .compactMap { try? X509Certificate(der: Data(contentsOf: $0)) }
+        return b
+    }
+
+    static var hasBundledCertificate: Bool { !scanBundle().isEmpty }
+
+    private static var bundledP12Password: String {
+        let v = (Bundle.main.object(forInfoDictionaryKey: "CWP12Password") as? String) ?? ""
+        return v.hasPrefix("$(") ? "" : v
     }
 
     // MARK: Caricamento
@@ -193,45 +212,63 @@ enum CertificateStore {
         return SecKeyCopyExternalRepresentation(key, nil) as Data?
     }
 
+    private static func fromP12(_ p12: Data, password: String) throws -> (X509Certificate, SecKey, [X509Certificate]) {
+        let contents = try openP12(p12, password: password)
+        var certRef: SecCertificate?
+        var keyRef: SecKey?
+        SecIdentityCopyCertificate(contents.identity, &certRef)
+        SecIdentityCopyPrivateKey(contents.identity, &keyRef)
+        guard let c = certRef else { throw SigningError.noCertificate }
+        guard let k = keyRef else { throw SigningError.noPrivateKey }
+        let chain = contents.chain.compactMap { try? X509Certificate(der: SecCertificateCopyData($0) as Data) }
+        return (try X509Certificate(der: SecCertificateCopyData(c) as Data), k, chain)
+    }
+
+    private static func fromPEM(cert: X509Certificate?, keyPKCS1: Data?) throws -> (X509Certificate, SecKey) {
+        guard let cert else { throw SigningError.noCertificate }
+        guard let keyPKCS1 else { throw SigningError.noPrivateKey }
+        let key = try makePrivateKey(keyPKCS1)
+        // La chiave deve corrispondere al certificato.
+        if let secCert = SecCertificateCreateWithData(nil, cert.der as CFData),
+           let certPub = publicKeyData(SecCertificateCopyKey(secCert)),
+           let keyPub = publicKeyData(SecKeyCopyPublicKey(key)),
+           certPub != keyPub {
+            throw SigningError.keyMismatch
+        }
+        return (cert, key)
+    }
+
+    /// Ordine: certificato incluso nell'app (build) → certificato importato nelle Impostazioni.
     static func loadMaterial(now: Date = Date()) throws -> SigningMaterial {
         let cert: X509Certificate
         let key: SecKey
-        var chain: [X509Certificate] = []
+        var candidates: [X509Certificate] = []
 
-        if let p12 = read(.p12) {
-            let password = read(.p12Password).map { String(decoding: $0, as: UTF8.self) } ?? ""
-            let contents = try openP12(p12, password: password)
-            var certRef: SecCertificate?
-            var keyRef: SecKey?
-            SecIdentityCopyCertificate(contents.identity, &certRef)
-            SecIdentityCopyPrivateKey(contents.identity, &keyRef)
-            guard let c = certRef else { throw SigningError.noCertificate }
-            guard let k = keyRef else { throw SigningError.noPrivateKey }
-            cert = try X509Certificate(der: SecCertificateCopyData(c) as Data)
-            key = k
-            chain = contents.chain.compactMap { try? X509Certificate(der: SecCertificateCopyData($0) as Data) }
-        } else {
-            guard let certData = read(.certificate) else { throw SigningError.noCertificate }
-            guard let keyData = read(.privateKey) else { throw SigningError.noPrivateKey }
-            cert = try X509Certificate(der: certData)
-            key = try makePrivateKey(keyData)
-            // La chiave deve corrispondere al certificato.
-            if let secCert = SecCertificateCreateWithData(nil, certData as CFData),
-               let certPub = publicKeyData(SecCertificateCopyKey(secCert)),
-               let keyPub = publicKeyData(SecKeyCopyPublicKey(key)),
-               certPub != keyPub {
-                throw SigningError.keyMismatch
+        let bundled = scanBundle()
+        candidates += bundled.others
+        if !bundled.isEmpty {
+            if let p12 = bundled.p12 {
+                let r = try fromP12(p12, password: bundledP12Password)
+                cert = r.0; key = r.1; candidates += r.2
+            } else {
+                let r = try fromPEM(cert: bundled.signer, keyPKCS1: bundled.keyPKCS1)
+                cert = r.0; key = r.1
             }
+        } else if let p12 = read(.p12) {
+            let password = read(.p12Password).map { String(decoding: $0, as: UTF8.self) } ?? ""
+            let r = try fromP12(p12, password: password)
+            cert = r.0; key = r.1; candidates += r.2
+        } else {
+            let stored = read(.certificate).flatMap { try? X509Certificate(der: $0) }
+            let r = try fromPEM(cert: stored, keyPKCS1: read(.privateKey))
+            cert = r.0; key = r.1
         }
 
         guard cert.isRSA else { throw SigningError.notRSA }
         if let na = cert.notAfter, now > na { throw SigningError.expired(na) }
 
-        var candidates: [X509Certificate] = []
         if let w = read(.wwdr), let x = try? X509Certificate(der: w) { candidates.append(x) }
-        candidates += chain.filter { $0.subjectDER != cert.subjectDER }
-        candidates += bundledWWDR()
-        guard let wwdr = candidates.first(where: { cert.isIssued(by: $0) }) else {
+        guard let wwdr = candidates.first(where: { $0.subjectDER != cert.subjectDER && cert.isIssued(by: $0) }) else {
             let issuer = [cert.issuer[X509Certificate.oidCN], cert.issuer[X509Certificate.oidOU]]
                 .compactMap { $0 }.joined(separator: " – ")
             throw SigningError.noWWDR(issuer: issuer.isEmpty ? "emittente sconosciuto" : issuer)
@@ -251,11 +288,12 @@ enum CertificateStore {
     static func status() -> Status {
         do {
             let m = try loadMaterial()
-            return Status(certificate: m.certificate, source: read(.p12) != nil ? "file .p12" : ".cer + chiave .pem",
-                          problem: nil)
+            let source = hasBundledCertificate ? "incluso nell'app"
+                : (read(.p12) != nil ? "file .p12 importato" : ".cer + chiave .pem importati")
+            return Status(certificate: m.certificate, source: source, problem: nil)
         } catch {
-            var cert: X509Certificate?
-            if let d = read(.certificate) { cert = try? X509Certificate(der: d) }
+            var cert = scanBundle().signer
+            if cert == nil, let d = read(.certificate) { cert = try? X509Certificate(der: d) }
             return Status(certificate: cert, source: nil, problem: error.localizedDescription)
         }
     }

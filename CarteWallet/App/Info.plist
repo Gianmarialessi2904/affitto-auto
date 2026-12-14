@@ -22,12 +22,16 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>CWAppGroup</key>
 	<string>$(APP_GROUP_ID)</string>
+	<key>CWP12Password</key>
+	<string>$(PASS_P12_PASSWORD)</string>
 	<key>CWPassTypeID</key>
 	<string>$(PASS_TYPE_ID)</string>
 	<key>CWTeamID</key>
 	<string>$(DEVELOPMENT_TEAM)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSCameraUsageDescription</key>
+	<string>La fotocamera serve per inquadrare il QR o il codice a barre di una carta.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchScreen</key>
