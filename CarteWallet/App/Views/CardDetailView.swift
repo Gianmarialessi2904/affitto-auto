@@ -79,7 +79,7 @@ struct CardDetailView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
-                    Button("Modifica", systemImage: "pencil") { showEdit = true }
+                    Button("Modifica e personalizza", systemImage: "paintbrush") { showEdit = true }
                     Button("Aggiorna da nuovo screenshot", systemImage: "photo.badge.arrow.down") { showPhotoPicker = true }
                     Button("Esporta file .pkpass", systemImage: "square.and.arrow.up") { exportPass() }
                     Divider()
@@ -91,7 +91,10 @@ struct CardDetailView: View {
             }
         }
         .fullScreenCover(isPresented: $showCheckout) { CheckoutView(card: card) }
-        .sheet(isPresented: $showEdit) { CardEditSheet(card: card) }
+        .sheet(isPresented: $showEdit, onDismiss: {
+            // Personalizzazione cambiata e pass già in Wallet: lo aggiorno subito.
+            if card.walletPassOutdated { addToWallet() }
+        }) { CardEditSheet(card: card) }
         .sheet(item: $pendingPass) { item in
             AddPassSheet(pass: item.pass) {
                 if PKPassLibrary().containsPass(item.pass) { card.walletSyncedAt = Date() }
@@ -130,8 +133,9 @@ struct CardDetailView: View {
 
     private func buildPassData() async throws -> Data {
         let content = card.passContent
+        let artwork = card.artwork
         return try await Task.detached(priority: .userInitiated) {
-            try WalletService.buildPass(content).data
+            try WalletService.buildPass(content, artwork: artwork).data
         }.value
     }
 

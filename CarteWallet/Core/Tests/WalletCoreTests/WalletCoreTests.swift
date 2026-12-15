@@ -114,6 +114,32 @@ final class HeuristicsTests: XCTestCase {
         let back = try LibraryBackup.decode(data)
         XCTAssertEqual(back.cards.first?.codeFormat, .ean13)
         XCTAssertEqual(back.cards.first?.screenshot, Data([1, 2, 3]))
+        XCTAssertNil(back.cards.first?.logoSymbol)
+    }
+
+    /// I backup creati prima della personalizzazione restano leggibili.
+    func testOldBackupWithoutCustomization() throws {
+        let json = """
+        {"version":1,"exportedAt":"2026-12-14T10:00:00Z","cards":[{"id":"9F1C2B4E-1111-2222-3333-444455556666",
+        "storeName":"Negozio","holder":"","cardNumber":"1","codeFormat":"qr","codeValue":"X",
+        "backgroundHex":"#000000","foregroundHex":"#FFFFFF","createdAt":"2026-12-14T10:00:00Z",
+        "sortIndex":0,"passSerial":"S"}]}
+        """
+        let b = try LibraryBackup.decode(Data(json.utf8))
+        XCTAssertNil(b.cards[0].logoImage)
+        XCTAssertNil(b.cards[0].hideStoreName)
+    }
+
+    func testLogoTextOptional() throws {
+        var c = PassContent(serialNumber: "S", storeName: "Negozio", holder: "", cardNumber: "1", codeFormat: .qr,
+                            codeValue: "X", background: .black, foreground: .white)
+        let id = PassIdentity(passTypeIdentifier: "pass.x", teamIdentifier: "T")
+        var json = try JSONSerialization.jsonObject(with: PassBuilder.passJSON(c, identity: id)) as! [String: Any]
+        XCTAssertEqual(json["logoText"] as? String, "Negozio")
+        c.showStoreNameNextToLogo = false
+        json = try JSONSerialization.jsonObject(with: PassBuilder.passJSON(c, identity: id)) as! [String: Any]
+        XCTAssertNil(json["logoText"])
+        XCTAssertEqual(json["organizationName"] as? String, "Negozio")
     }
 }
 

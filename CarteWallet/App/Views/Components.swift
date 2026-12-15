@@ -28,46 +28,84 @@ struct BarcodeView: View {
     }
 }
 
-/// Anteprima in stile pass Wallet.
+/// Anteprima in stile pass Wallet (con logo, icona e immagine di sfondo personalizzati).
 struct CardPreview: View {
     let storeName: String
     let number: String
     let holder: String
     let background: RGBColor
     let foreground: RGBColor
+    let artwork: CardArtwork
+    let hideStoreName: Bool
     var compact = false
 
     init(card: Card, compact: Bool = false) {
         storeName = card.storeName; number = card.displayNumber; holder = card.holder
-        background = card.background; foreground = card.foreground; self.compact = compact
+        background = card.background; foreground = card.foreground
+        artwork = card.artwork; hideStoreName = card.hideStoreName
+        self.compact = compact
     }
 
     init(draft: CardDraft) {
         storeName = draft.storeName; number = draft.cardNumber.nonEmpty ?? draft.codeValue
         holder = draft.holder; background = draft.background; foreground = draft.foreground
+        artwork = draft.artwork; hideStoreName = draft.hideStoreName
     }
 
     private var initial: String { String(storeName.trimmingCharacters(in: .whitespaces).first ?? "C").uppercased() }
+    private var logoHeight: CGFloat { compact ? 28 : 36 }
+
+    @ViewBuilder private var logo: some View {
+        if let data = artwork.logoImage, let img = UIImage(data: data) {
+            Image(uiImage: img).resizable().scaledToFit()
+                .frame(maxWidth: logoHeight * 3.2, maxHeight: logoHeight, alignment: .leading)
+        } else if let symbol = artwork.logoSymbol {
+            Image(systemName: symbol).resizable().scaledToFit()
+                .frame(width: logoHeight * 0.8, height: logoHeight * 0.8)
+                .frame(width: logoHeight, height: logoHeight)
+        } else {
+            Text(initial)
+                .font(.system(compact ? .subheadline : .headline, design: .rounded).bold())
+                .foregroundStyle(background.color)
+                .frame(width: logoHeight, height: logoHeight)
+                .background(Circle().fill(foreground.color))
+        }
+    }
+
+    private var numberBlock: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text("NUMERO CARTA").font(.caption2.weight(.semibold)).opacity(0.75)
+            Text(number.nonEmpty ?? "—").font(compact ? .callout.monospaced() : .title3.monospaced())
+                .lineLimit(1).minimumScaleFactor(0.6)
+        }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: compact ? 6 : 10) {
             HStack(spacing: 10) {
-                Text(initial)
-                    .font(.system(compact ? .subheadline : .headline, design: .rounded).bold())
-                    .foregroundStyle(background.color)
-                    .frame(width: compact ? 28 : 36, height: compact ? 28 : 36)
-                    .background(Circle().fill(foreground.color))
-                    .accessibilityHidden(true)
-                Text(storeName.nonEmpty ?? "Nuova carta")
-                    .font(compact ? .headline : .title3.bold())
-                    .lineLimit(1)
+                logo.accessibilityHidden(true)
+                if !hideStoreName || compact {
+                    Text(storeName.nonEmpty ?? "Nuova carta")
+                        .font(compact ? .headline : .title3.bold())
+                        .lineLimit(1)
+                }
                 Spacer()
             }
-            if !compact { Spacer(minLength: 0) }
-            VStack(alignment: .leading, spacing: 2) {
-                Text("NUMERO CARTA").font(.caption2.weight(.semibold)).opacity(0.75)
-                Text(number.nonEmpty ?? "—").font(compact ? .callout.monospaced() : .title3.monospaced())
-                    .lineLimit(1).minimumScaleFactor(0.6)
+            if !compact, let data = artwork.stripImage, let strip = UIImage(data: data) {
+                // Come in Wallet: immagine a tutta larghezza con il numero sopra.
+                ZStack(alignment: .bottomLeading) {
+                    Color.clear
+                        .aspectRatio(375 / 123, contentMode: .fit)
+                        .overlay(Image(uiImage: strip).resizable().scaledToFill())
+                        .clipped()
+                    numberBlock
+                        .padding(10)
+                        .shadow(color: .black.opacity(0.5), radius: 3)
+                }
+                .padding(.horizontal, -18)
+            } else {
+                if !compact { Spacer(minLength: 0) }
+                numberBlock
             }
             if !compact, !holder.isEmpty {
                 VStack(alignment: .leading, spacing: 2) {
@@ -80,6 +118,7 @@ struct CardPreview: View {
         .padding(compact ? 12 : 18)
         .frame(maxWidth: .infinity, minHeight: compact ? 84 : 190, alignment: .topLeading)
         .background(RoundedRectangle(cornerRadius: compact ? 12 : 18, style: .continuous).fill(background.color.gradient))
+        .clipShape(RoundedRectangle(cornerRadius: compact ? 12 : 18, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 }

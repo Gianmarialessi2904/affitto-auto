@@ -217,6 +217,7 @@ struct SettingsView: View {
                     card.foregroundHex = record.foregroundHex
                     card.notes = record.notes
                     if let s = record.screenshot { card.screenshot = s }
+                    card.applyCustomization(from: record)
                     card.updatedAt = Date()
                     updated += 1
                 } else {

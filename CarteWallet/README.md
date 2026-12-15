@@ -99,6 +99,17 @@ Da qui in poi l'app resta sul telefono e funziona **senza Mac e senza internet**
 
 ## 4. Altre funzioni
 
+- **Personalizza la carta**: dalla carta › menu `…` › *Modifica e personalizza* (oppure il
+  pulsante *Personalizza* appena creata). Puoi scegliere:
+  - il **logo**: l'iniziale del negozio, un'**icona** da una galleria, oppure una **foto**
+    (es. il logo del negozio salvato dal web; meglio PNG con sfondo trasparente), con
+    l'opzione di prendere il colore di sfondo dal logo e di nascondere il nome accanto;
+  - un'**immagine della carta** a tutta larghezza dietro al numero (foto orizzontale, circa 3:1);
+  - i **colori** di sfondo e testo.
+
+  Le scelte valgono sia nell'app sia in Apple Wallet: se il pass è già in Wallet viene
+  aggiornato da solo quando salvi.
+
 - **Mostra in cassa**: fondo bianco, codice grande, luminosità al massimo (ripristinata all'uscita).
 - **Modifica** nome, colore, numero; se il pass è già in Wallet, *Aggiungi ad Apple Wallet* lo aggiorna.
 - **Aggiorna da nuovo screenshot**: per i negozi che cambiano il codice.

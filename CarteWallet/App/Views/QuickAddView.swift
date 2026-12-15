@@ -31,6 +31,7 @@ struct QuickAddView: View {
     @State private var stage: Stage = .reading
     @State private var card: Card?
     @State private var started = false
+    @State private var showCustomize = false
 
     var body: some View {
         Group {
@@ -53,6 +54,12 @@ struct QuickAddView: View {
             }
         }
         .interactiveDismissDisabled(isBusy)
+        .sheet(isPresented: $showCustomize, onDismiss: {
+            // Dopo la personalizzazione rifirmo il pass: se è già in Wallet viene aggiornato.
+            if let card, card.walletPassOutdated { Task { await sign() } }
+        }) {
+            if let card { CardEditSheet(card: card) }
+        }
         .task {
             guard !started else { return }
             started = true
@@ -85,6 +92,12 @@ struct QuickAddView: View {
             if let card { CardPreview(card: card, compact: true).padding(.horizontal) }
             Text(message).font(.callout).multilineTextAlignment(.center).padding(.horizontal)
             Spacer()
+            if card != nil {
+                Button { showCustomize = true } label: {
+                    Label("Personalizza (logo, foto, colori)", systemImage: "paintbrush")
+                }
+                .buttonStyle(.bordered).controlSize(.large)
+            }
             if retry {
                 Button("Riprova a firmare") { Task { await sign() } }
                     .buttonStyle(.borderedProminent).controlSize(.large)
@@ -152,9 +165,10 @@ struct QuickAddView: View {
         guard let card else { return }
         stage = .signing
         let content = card.passContent
+        let artwork = card.artwork
         do {
             let data = try await Task.detached(priority: .userInitiated) {
-                try WalletService.buildPass(content).data
+                try WalletService.buildPass(content, artwork: artwork).data
             }.value
             let pass = try WalletService.makePKPass(data)
             if WalletService.replaceIfPresent(pass) {

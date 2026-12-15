@@ -23,14 +23,23 @@ public struct LibraryBackup: Codable, Sendable {
         public var notes: String?
         /// Screenshot originale (PNG/JPEG) in base64, opzionale.
         public var screenshot: Data?
+        /// Personalizzazione (assenti nei backup creati prima della funzione).
+        public var logoImage: Data?
+        public var logoSymbol: String?
+        public var stripImage: Data?
+        public var hideStoreName: Bool?
 
         public init(id: UUID, storeName: String, holder: String, cardNumber: String, codeFormat: CodeFormat,
                     codeValue: String, backgroundHex: String, foregroundHex: String, createdAt: Date,
-                    sortIndex: Int, passSerial: String, notes: String?, screenshot: Data?) {
+                    sortIndex: Int, passSerial: String, notes: String?, screenshot: Data?,
+                    logoImage: Data? = nil, logoSymbol: String? = nil, stripImage: Data? = nil,
+                    hideStoreName: Bool? = nil) {
             self.id = id; self.storeName = storeName; self.holder = holder; self.cardNumber = cardNumber
             self.codeFormat = codeFormat; self.codeValue = codeValue; self.backgroundHex = backgroundHex
             self.foregroundHex = foregroundHex; self.createdAt = createdAt; self.sortIndex = sortIndex
             self.passSerial = passSerial; self.notes = notes; self.screenshot = screenshot
+            self.logoImage = logoImage; self.logoSymbol = logoSymbol; self.stripImage = stripImage
+            self.hideStoreName = hideStoreName
         }
     }
 

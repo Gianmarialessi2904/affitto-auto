@@ -25,6 +25,14 @@ final class Card {
     /// Data dell'ultima aggiunta/aggiornamento in Wallet.
     var walletSyncedAt: Date?
     @Attribute(.externalStorage) var screenshot: Data?
+    // Personalizzazione
+    /// Logo caricato dall'utente (PNG ridimensionato).
+    @Attribute(.externalStorage) var logoImage: Data?
+    /// In alternativa al logo: un'icona di sistema (nome SF Symbol).
+    var logoSymbol: String?
+    /// Immagine a tutta larghezza dietro il numero (strip del pass Wallet).
+    @Attribute(.externalStorage) var stripImage: Data?
+    var hideStoreName: Bool = false
 
     init(id: UUID = UUID(), storeName: String, holder: String = "", cardNumber: String,
          codeFormat: CodeFormat, codeValue: String, backgroundHex: String, foregroundHex: String,
@@ -68,7 +76,12 @@ extension Card {
 
     var passContent: PassContent {
         PassContent(serialNumber: passSerial, storeName: storeName, holder: holder, cardNumber: cardNumber,
-                    codeFormat: codeFormat, codeValue: codeValue, background: background, foreground: foreground)
+                    codeFormat: codeFormat, codeValue: codeValue, background: background, foreground: foreground,
+                    showStoreNameNextToLogo: !hideStoreName)
+    }
+
+    var artwork: CardArtwork {
+        CardArtwork(logoImage: logoImage, logoSymbol: logoSymbol, stripImage: stripImage)
     }
 
     func apply(_ d: CardDraft) {
@@ -82,6 +95,10 @@ extension Card {
         notes = d.notes.isEmpty ? nil : d.notes
         looksDynamic = d.looksDynamic
         if let s = d.screenshot { screenshot = s }
+        logoImage = d.artwork.logoImage
+        logoSymbol = d.artwork.logoSymbol
+        stripImage = d.artwork.stripImage
+        hideStoreName = d.hideStoreName
         updatedAt = Date()
     }
 
@@ -89,7 +106,16 @@ extension Card {
         LibraryBackup.Card(id: id, storeName: storeName, holder: holder, cardNumber: cardNumber,
                            codeFormat: codeFormat, codeValue: codeValue, backgroundHex: backgroundHex,
                            foregroundHex: foregroundHex, createdAt: createdAt, sortIndex: sortIndex,
-                           passSerial: passSerial, notes: notes, screenshot: screenshot)
+                           passSerial: passSerial, notes: notes, screenshot: screenshot,
+                           logoImage: logoImage, logoSymbol: logoSymbol, stripImage: stripImage,
+                           hideStoreName: hideStoreName)
+    }
+
+    func applyCustomization(from b: LibraryBackup.Card) {
+        logoImage = b.logoImage
+        logoSymbol = b.logoSymbol
+        stripImage = b.stripImage
+        hideStoreName = b.hideStoreName ?? false
     }
 
     convenience init(backup b: LibraryBackup.Card) {
@@ -97,6 +123,7 @@ extension Card {
                   codeFormat: b.codeFormat, codeValue: b.codeValue, backgroundHex: b.backgroundHex,
                   foregroundHex: b.foregroundHex, sortIndex: b.sortIndex, screenshot: b.screenshot,
                   notes: b.notes, passSerial: b.passSerial, createdAt: b.createdAt)
+        applyCustomization(from: b)
     }
 }
 
@@ -112,6 +139,8 @@ struct CardDraft: Equatable {
     var notes = ""
     var looksDynamic = false
     var screenshot: Data?
+    var artwork = CardArtwork()
+    var hideStoreName = false
 
     init() {}
 
@@ -126,6 +155,8 @@ struct CardDraft: Equatable {
         notes = card.notes ?? ""
         looksDynamic = card.looksDynamic
         screenshot = nil
+        artwork = card.artwork
+        hideStoreName = card.hideStoreName
     }
 
     /// Errore di validazione del codice, se il valore non è codificabile nel formato scelto.
@@ -144,6 +175,24 @@ struct CardDraft: Equatable {
     }
 
     var isValid: Bool { codeError == nil }
+}
+
+/// Personalizzazione grafica: logo (foto o icona) e immagine di sfondo.
+struct CardArtwork: Equatable, Sendable {
+    var logoImage: Data?
+    var logoSymbol: String?
+    var stripImage: Data?
+
+    enum LogoKind: String, CaseIterable, Identifiable {
+        case initial = "Iniziale", symbol = "Icona", photo = "Foto"
+        var id: String { rawValue }
+    }
+
+    var logoKind: LogoKind {
+        if logoImage != nil { return .photo }
+        if logoSymbol != nil { return .symbol }
+        return .initial
+    }
 }
 
 extension RGBColor {

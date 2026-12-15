@@ -10,9 +10,12 @@ public struct PassContent: Sendable {
     public var codeValue: String
     public var background: RGBColor
     public var foreground: RGBColor
+    /// false = solo il logo in alto (utile se il logo personalizzato contiene già il nome).
+    public var showStoreNameNextToLogo: Bool
 
     public init(serialNumber: String, storeName: String, holder: String, cardNumber: String,
-                codeFormat: CodeFormat, codeValue: String, background: RGBColor, foreground: RGBColor) {
+                codeFormat: CodeFormat, codeValue: String, background: RGBColor, foreground: RGBColor,
+                showStoreNameNextToLogo: Bool = true) {
         self.serialNumber = serialNumber
         self.storeName = storeName
         self.holder = holder
@@ -21,6 +24,7 @@ public struct PassContent: Sendable {
         self.codeValue = codeValue
         self.background = background
         self.foreground = foreground
+        self.showStoreNameNextToLogo = showStoreNameNextToLogo
     }
 }
 
@@ -84,14 +88,13 @@ public enum PassBuilder {
         }
 
         let label = c.foreground
-        let json: [String: Any] = [
+        var json: [String: Any] = [
             "formatVersion": 1,
             "passTypeIdentifier": identity.passTypeIdentifier,
             "teamIdentifier": identity.teamIdentifier,
             "serialNumber": c.serialNumber,
             "organizationName": store,
             "description": "Carta \(store)",
-            "logoText": store,
             "backgroundColor": c.background.cssRGB,
             "foregroundColor": c.foreground.cssRGB,
             "labelColor": label.cssRGB,
@@ -100,6 +103,7 @@ public enum PassBuilder {
             "storeCard": storeCard,
             "sharingProhibited": true,
         ]
+        if c.showStoreNameNextToLogo { json["logoText"] = store }
         return try JSONSerialization.data(withJSONObject: json, options: [.prettyPrinted, .sortedKeys])
     }
 

@@ -252,6 +252,8 @@ struct CardEditorForm: View {
                 }
             }
 
+            CustomizationSection(draft: $draft)
+
             Section("Note") {
                 TextField("Note (facoltative)", text: $draft.notes, axis: .vertical)
             }

@@ -18,12 +18,12 @@ enum WalletService {
     }
 
     /// Genera il file .pkpass firmato per i dati indicati.
-    static func buildPass(_ content: PassContent) throws -> (data: Data, identity: PassIdentity) {
+    static func buildPass(_ content: PassContent, artwork: CardArtwork = CardArtwork()) throws -> (data: Data, identity: PassIdentity) {
         let material = try CertificateStore.loadMaterial()
         let passIdentity = identity(for: material.certificate)
         let json = try PassBuilder.passJSON(content, identity: passIdentity)
-        let images = PassImageRenderer.images(storeName: content.storeName,
-                                              background: content.background, foreground: content.foreground)
+        let images = PassImageRenderer.images(storeName: content.storeName, background: content.background,
+                                              foreground: content.foreground, artwork: artwork)
         let signer = CMSSigner(signerCertificate: material.certificate, chain: [material.wwdr]) { message in
             var error: Unmanaged<CFError>?
             guard let sig = SecKeyCreateSignature(material.privateKey, .rsaSignatureMessagePKCS1v15SHA256,
